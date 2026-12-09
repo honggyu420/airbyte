@@ -1,4 +1,4 @@
-FROM node:16-alpine
+FROM node:22-alpine
 
 ARG UID
 ARG GID
@@ -9,7 +9,7 @@ ENV DOCS_DIR "/airbyte/docs/integrations"
 RUN mkdir -p /airbyte
 WORKDIR /airbyte/airbyte-integrations/connector-templates/generator
 
-CMD npm install --silent --no-update-notifier && echo "INSTALL DONE" && \
+CMD npm ci --silent --no-update-notifier && echo "INSTALL DONE" && \
     npm run generate "$package_desc" "$package_name" && \
     LAST_CREATED_CONNECTOR=$(ls -td /airbyte/airbyte-integrations/connectors/* | head -n 1) && \
     echo "chowning generated directory: $LAST_CREATED_CONNECTOR" && \

@@ -1,6 +1,6 @@
 'use strict';
 const path = require('path');
-const uuid = require('uuid');
+const { randomUUID } = require('node:crypto');
 const capitalCase = require('capital-case');
 const changeCase = require('change-case')
 const getSuccessMessage = function(connectorName, outputPath, additionalMessage){
@@ -59,7 +59,7 @@ module.exports = function (plop) {
     if (process.env.CI) {
       return 'FAKE-UUID-0000-0000-000000000000';
     }
-    return uuid.v4().toLowerCase();
+    return randomUUID().toLowerCase();
   });
 
   plop.setHelper('connectorImage', function() {
